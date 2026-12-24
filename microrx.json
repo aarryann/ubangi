@@ -1,5 +1,9 @@
 {
   "assets": [
-    { ".": [ "src/manifest.json", "src/assets" ] }
+    { ".": [
+        "src/manifest.json", 
+        "src/assets" 
+      ] 
+    }
   ]
 }
