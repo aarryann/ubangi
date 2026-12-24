@@ -14,7 +14,7 @@ const pluginId = process.argv[2] || "trading-cockpit";
 // Optional second argument overrides the default source directory.
 const sourceDir = path.resolve(
   process.argv[3] ||
-  path.join(projectRoot, "plugins", pluginId)
+  path.join(projectRoot, "dist")
 );
 
 function getPluginDirectory() {
