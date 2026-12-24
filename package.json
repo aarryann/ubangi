@@ -6,9 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "deploy": "node scripts/deploy.mjs trading-cockpit",
-    "rx:build": "microrx --clean",
-    "uno:build": "unocss 'src/**/*.{html,rx,js,ts}' -c ./uno.config.js -o dist/uno.css",
-    "build": "pnpm rx:build && pnpm uno:build"
+    "build": "microrx --clean && unocss 'src/**/*.{html,rx,js,ts}' -c ./uno.config.js -o dist/uno.css"
   },
   "keywords": [],
   "author": "",
