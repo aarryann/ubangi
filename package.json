@@ -1,0 +1,27 @@
+{
+  "name": "ubangi",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "deploy": "node scripts/deploy.mjs trading-cockpit",
+    "rx:build": "microrx --clean",
+    "uno:build": "unocss 'src/**/*.{html,rx,js,ts}' -c ./uno.config.js -o dist/uno.css",
+    "build": "pnpm rx:build && pnpm uno:build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.24.0",
+  "dependencies": {
+    "microrx": "link:../microrx"
+  },
+  "devDependencies": {
+    "@unocss/cli": "^66.5.10",
+    "@unocss/preset-typography": "^66.7.5",
+    "@unocss/preset-wind3": "^66.5.10",
+    "@unocss/preset-wind4": "^66.7.5",
+    "unocss": "^66.5.10"
+  }
+}

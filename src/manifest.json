@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "trading-cockpit",
+  "name": "Trading Cockpit",
+  "version": "1.0.0",
+  "description": "A tiny sample application proving that standalone HTML and JavaScript run in a child WebView.",
+  "author": "",
+  "entry": "index.html",
+  "icon": "assets/icon.svg",
+  "runtime": { "ui": "html", "execution": "javascript" },
+  "capabilities": { "storage": true, "events": [], "network": [], "filesystem": [] }
+}
