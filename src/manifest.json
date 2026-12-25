@@ -7,6 +7,5 @@
   "author": "",
   "entry": "index.html",
   "icon": "assets/icon.svg",
-  "runtime": { "ui": "html", "execution": "javascript" },
   "capabilities": { "storage": true, "events": [], "network": [], "filesystem": [] }
 }
