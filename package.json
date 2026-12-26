@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test",
+    "lint": "node scripts/lint.mjs",
     "deploy": "node scripts/deploy.mjs trading-cockpit",
     "build": "microrx --clean && unocss 'src/**/*.{html,rx,js,ts}' -c ./uno.config.js -o dist/uno.css",
     "hooks:install": "sh scripts/setup-git-hooks.sh",

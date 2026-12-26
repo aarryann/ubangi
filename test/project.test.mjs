@@ -6,6 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { deployPlugin, validatePluginArtifact } from "../scripts/deploy.mjs";
+import { lintProject } from "../scripts/lint.mjs";
 
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
 const hookInstaller = path.join(projectRoot, "scripts", "setup-git-hooks.sh");
@@ -143,7 +144,21 @@ test("pre-commit rejects staged whitespace errors", async (t) => {
   assert.match(`${result.stdout}${result.stderr}`, /trailing whitespace/);
 });
 
-test("pre-push runs pnpm test", async (t) => {
+test("lint checks JavaScript syntax, trailing whitespace, and final newlines", async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "ubangi-lint-test-"));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  await fs.mkdir(path.join(root, "scripts"));
+  await fs.writeFile(path.join(root, "scripts", "good.mjs"), "export const ok = true;\n");
+  await assert.doesNotReject(lintProject(root));
+  await fs.writeFile(path.join(root, "scripts", "bad.mjs"), "export const bad = true;  \n");
+  await assert.rejects(lintProject(root), /bad\.mjs: trailing whitespace/);
+  await fs.writeFile(path.join(root, "scripts", "bad.mjs"), "export const bad = true;");
+  await assert.rejects(lintProject(root), /bad\.mjs: missing final newline/);
+  await fs.writeFile(path.join(root, "scripts", "bad.mjs"), "export const = ;\n");
+  await assert.rejects(lintProject(root), /SyntaxError: Unexpected token/);
+});
+
+test("pre-push runs pnpm lint and pnpm test", async (t) => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "ubangi-prepush-test-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   runGit(root, "init", "--quiet");
@@ -151,12 +166,12 @@ test("pre-push runs pnpm test", async (t) => {
   await fs.mkdir(bin);
   const argsFile = path.join(root, "pnpm-args.txt");
   const fakePnpm = path.join(bin, "pnpm");
-  await fs.writeFile(fakePnpm, `#!/bin/sh\nprintf '%s\\n' "$*" > '${argsFile}'\n`);
+  await fs.writeFile(fakePnpm, `#!/bin/sh\nprintf '%s\\n' "$*" >> '${argsFile}'\n`);
   await fs.chmod(fakePnpm, 0o755);
   const prePush = path.join(root, "pre-push");
   await fs.copyFile(path.join(projectRoot, ".githooks/pre-push"), prePush);
   await fs.chmod(prePush, 0o755);
 
   execFileSync(prePush, [], { cwd: root, env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
-  assert.equal(await fs.readFile(argsFile, "utf8"), "test\n");
+  assert.equal(await fs.readFile(argsFile, "utf8"), "lint\ntest\n");
 });
