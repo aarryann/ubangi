@@ -17,7 +17,8 @@ const sourceDir = path.resolve(
   path.join(projectRoot, "dist")
 );
 
-function getPluginDirectory() {
+export function getPluginDirectory() {
+  if (process.env.UBANGI_PLUGIN_ROOT) return path.resolve(process.env.UBANGI_PLUGIN_ROOT);
   const platform = process.platform;
 
   if (platform === "win32") {
@@ -53,7 +54,7 @@ function getPluginDirectory() {
   throw new Error(`Unsupported platform: ${platform}`);
 }
 
-function validateEntryPath(entry) {
+function validateEntryPath(entry, sourceDir) {
   if (
     typeof entry !== "string" ||
     !entry.trim() ||
@@ -77,16 +78,19 @@ function validateEntryPath(entry) {
   return resolved;
 }
 
-async function deploy() {
+export async function validatePluginArtifact(sourceDir, pluginId) {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(pluginId)) {
     throw new Error(`Invalid plugin ID: ${pluginId}`);
   }
 
   const manifestPath = path.join(sourceDir, "manifest.json");
 
-  const manifest = JSON.parse(
-    await fs.readFile(manifestPath, "utf8")
-  );
+  let manifest;
+  try {
+    manifest = JSON.parse(await fs.readFile(manifestPath, "utf8"));
+  } catch (error) {
+    throw new Error(`Unable to read plugin manifest: ${error.message}`);
+  }
 
   if (manifest.schemaVersion !== 1 || manifest.id !== pluginId) {
     throw new Error(
@@ -100,17 +104,27 @@ async function deploy() {
     }
   }
 
-  const entryPath = validateEntryPath(manifest.entry);
+  const entryPath = validateEntryPath(manifest.entry, sourceDir);
   const entryStat = await fs.stat(entryPath);
 
   if (!entryStat.isFile()) {
     throw new Error(`Plugin entry is not a file: ${manifest.entry}`);
   }
 
-  const pluginRoot = getPluginDirectory();
+  return manifest;
+}
+
+export async function deployPlugin({
+  pluginId,
+  sourceDir = path.join(projectRoot, "dist"),
+  pluginRoot = getPluginDirectory(),
+  fileSystem = fs,
+  log = console.log,
+}) {
+  const manifest = await validatePluginArtifact(sourceDir, pluginId);
   const destination = path.join(pluginRoot, pluginId);
 
-  await fs.mkdir(pluginRoot, { recursive: true });
+  await fileSystem.mkdir(pluginRoot, { recursive: true });
 
   const staging = path.join(
     pluginRoot,
@@ -125,43 +139,53 @@ async function deploy() {
   let backedUp = false;
 
   try {
-    await fs.rm(staging, { recursive: true, force: true });
-    await fs.rm(backup, { recursive: true, force: true });
+    await fileSystem.rm(staging, { recursive: true, force: true });
+    await fileSystem.rm(backup, { recursive: true, force: true });
 
-    await fs.cp(sourceDir, staging, {
+    await fileSystem.cp(sourceDir, staging, {
       recursive: true,
       errorOnExist: true,
       force: false
     });
 
     try {
-      await fs.rename(destination, backup);
+      await fileSystem.cp(path.join(destination, "user-data"), path.join(staging, "user-data"), {
+        recursive: true,
+        errorOnExist: true,
+        force: false
+      });
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+
+    try {
+      await fileSystem.rename(destination, backup);
       backedUp = true;
     } catch (error) {
       if (error.code !== "ENOENT") throw error;
     }
 
-    await fs.rename(staging, destination);
+    await fileSystem.rename(staging, destination);
 
     if (backedUp) {
-      await fs.rm(backup, { recursive: true, force: true });
+      await fileSystem.rm(backup, { recursive: true, force: true });
     }
 
-    console.log("\nMicroRX plugin deployed successfully");
-    console.log("--------------------------------------");
-    console.log(`Plugin:      ${manifest.name}`);
-    console.log(`ID:          ${pluginId}`);
-    console.log(`Version:     ${manifest.version}`);
-    console.log(`Source:      ${sourceDir}`);
-    console.log(`Destination: ${destination}`);
-    console.log("--------------------------------------\n");
+    log("\nMicroRX plugin deployed successfully");
+    log("--------------------------------------");
+    log(`Plugin:      ${manifest.name}`);
+    log(`ID:          ${pluginId}`);
+    log(`Version:     ${manifest.version}`);
+    log(`Source:      ${sourceDir}`);
+    log(`Destination: ${destination}`);
+    log("--------------------------------------\n");
 
   } catch (error) {
-    await fs.rm(staging, { recursive: true, force: true });
+    await fileSystem.rm(staging, { recursive: true, force: true });
 
     if (backedUp) {
       try {
-        await fs.rename(backup, destination);
+        await fileSystem.rename(backup, destination);
       } catch {
         console.error(`Backup preserved at: ${backup}`);
       }
@@ -171,8 +195,10 @@ async function deploy() {
   }
 }
 
-deploy().catch(error => {
-  console.error("\nPlugin deployment failed:");
-  console.error(error.message);
-  process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  deployPlugin({ pluginId, sourceDir }).catch(error => {
+    console.error("\nPlugin deployment failed:");
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}
