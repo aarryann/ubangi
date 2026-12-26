@@ -2,6 +2,10 @@
 
 Ubangi is the Trading Cockpit design app and a CLAW plugin example. The current page is a design preview with sample values. Its manifest has no `runtime` declaration, so Congo treats it as a direct WebView plugin; it does not start a Node worker.
 
+## The river
+
+The Ubangi (Oubangui) River is formed by the Uele and Mbomou rivers, runs along borders in Central Africa, and joins the Congo as its major northern tributary. It is also navigable to Bangui, linking communities along its course; the project name is a tribute to that regional role. ([FAO](https://www.fao.org/4/t0473e/t0473e13.htm), [Columbia Encyclopedia via Infoplease](https://www.infoplease.com/encyclopedia/places/africa/physical-geography/ubangi))
+
 ## Commands
 
 | Command | Purpose | Output or action |
