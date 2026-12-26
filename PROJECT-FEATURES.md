@@ -18,6 +18,16 @@ Track Ubangi-owned scope here. Keep IDs stable and link test files and exact tes
 | UBG-PLG-002 | Deployment safety | Replace the installed plugin transactionally. | A staged copy is validated before replacement; previous plugin is restored if activation fails; temporary staging and backup folders are cleaned up after success. | `test/project.test.mjs` — `deployment restores the previous plugin if activation fails and cleans temporary directories` | Implemented |
 | UBG-DEV-001 | Git hooks | Run lightweight checks before commit and project verification before push. | Setup is repeatable and preserves other hook configurations; pre-commit checks staged whitespace; pre-push runs `pnpm lint` and `pnpm test` (including build output verification). | `test/project.test.mjs` — `hook installer is repeatable and does not replace a custom hook path`, `pre-commit rejects staged whitespace errors`, `lint checks JavaScript syntax, trailing whitespace, and final newlines`, `pre-push runs pnpm lint and pnpm test`; `.githooks/pre-commit`, `.githooks/pre-push` | Implemented |
 
+## Follow-up backlog
+
+These items are tracked for later consideration and are not feature commitments. Promote an item into the feature table before implementation, with observable acceptance criteria and test references.
+
+| Backlog ID | Follow-up | Related feature | Promotion trigger |
+|---|---|---|---|
+| UBG-TODO-001 | Tighten lint beyond JavaScript syntax and whitespace checks. | UBG-DEV-001 | Agree on additional lint rules and confirm the rollout does not create unrelated bulk changes. |
+| UBG-TODO-002 | Plan a gradual formatting cleanup and formatter check. | UBG-DEV-001 | Choose a formatter configuration and a manageable set of files for the first rollout. |
+| UBG-TODO-003 | Add browser-level responsive and interaction coverage for the Trading Cockpit. | UBG-APP-001 | Define supported viewport sizes and observable behavior for the page controls. |
+
 ## Traceability workflow
 
 Create or update a record before implementing feature work. Add or update appropriate unit, integration, and/or end-to-end tests. Run relevant tests where supported, record blocked checks, and update status and exact test references before calling a feature complete.
