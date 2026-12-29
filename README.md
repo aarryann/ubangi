@@ -76,4 +76,12 @@ This creates the ZIP, a generated `package-manifest.json`, and a catalog-ready `
 
 The page displays illustrative values and is not connected to live market data. The source currently has a placeholder MicroRX script URL and a CDN UnoCSS runtime reference; inspect the generated `dist/index.html` and asset paths before treating browser interactions as complete. The product direction is to make the app MicroRX-language driven after the base CLAW runtime is established. At that point, create a separate host-managed build manifest using `server.adapter: "node-http"`, set `server.clientRuntime: "host"`, and add a MicroRX runtime declaration to the plugin manifest. Do not add those fields while keeping this as a direct static plugin.
 
-Feature status and test references are in [PROJECT-FEATURES.md](./PROJECT-FEATURES.md); project relationships are in [PROJECT-CONTEXT.md](./PROJECT-CONTEXT.md).
+## Project records
+
+- [Agent instructions](AGENTS.md) describe the development workflow.
+- [Product context](docs/product-context.md) explains scope and ownership.
+- [Architecture](docs/architecture.md) records system boundaries.
+- [Design notes](docs/design/README.md) describe contracts and proposals.
+- [Roadmap](docs/roadmap.md) sequences milestones.
+- [Feature register](docs/feature-register.md) tracks acceptance criteria and evidence.
+- [Session handoff](docs/handoff.md) records the latest checkpoint.

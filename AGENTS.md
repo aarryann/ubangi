@@ -1,9 +1,50 @@
-# Project working instructions
+# Ubangi agent instructions
 
-Before making changes in this workspace, read `PROJECT-CONTEXT.md` and consult `PROJECT-FEATURES.md` for relevant feature records.
+## Project and reading order
 
-When work on a feature is identified, create or update its feature record before implementation. Keep feature IDs stable and acceptance criteria observable.
+Ubangi is the Trading Cockpit application and a static CLAW plugin. MicroRX compiles the app, Congo hosts it and Merrimack publishes packages.
 
-Treat a feature as complete only when acceptance criteria are met and appropriate unit, integration, and/or end-to-end tests have been added or updated. Run relevant tests when supported; record anything blocked and why. Update `PROJECT-FEATURES.md` before reporting completion.
+At session start, read [product context](docs/product-context.md), [handoff](docs/handoff.md) and relevant [feature records](docs/feature-register.md). Consult the [roadmap](docs/roadmap.md), [architecture](docs/architecture.md) and relevant [design notes](docs/design/README.md). Inspect the working tree and code before editing.
 
-Use `Implemented`, `Partial`, `Planned`, `Dropped`, and `Needs verification` consistently. Only use `Implemented` when acceptance criteria have automated tests or documented platform verification.
+## Commands
+
+Use Node.js and pnpm 10.24.0 with the sibling MicroRX checkout. See [README](README.md) for setup.
+
+- Install: `pnpm install`
+- Build: `pnpm build`
+- Lint: `pnpm lint`
+- Tests: `pnpm test`
+- Targeted tests: `node --test test/project.test.mjs`
+- Deploy: `pnpm run deploy` after building and reviewing the destination. This changes the local Congo plugin installation.
+
+## Feature workflow
+
+1. Locate the feature ID and read its description, criteria and test references. Create or update a record before implementing new feature work. Keep IDs stable.
+2. Inspect the source and tests. Make the smallest change that meets the criteria and preserve unrelated work.
+3. Add appropriate unit, integration or browser tests. Link exact test paths and names in the register.
+4. Run targeted checks after code changes. Record commands, results, platform and blockers. Mark Implemented only with evidence for all criteria.
+5. Update architecture and design for material decisions, the roadmap for sequencing and README for developer workflows.
+
+## Traceability across sessions
+
+**Product → Milestone → Feature → Design → Code and tests → Verification → Status → Handoff**
+
+1. Find the milestone, exit criteria and dependencies in the [roadmap](docs/roadmap.md).
+2. Read the [feature register](docs/feature-register.md) and relevant [design notes](docs/design/README.md).
+3. Inspect code, tests and Git status. Implement against the feature criteria.
+4. Verify changes and update feature and milestone status from evidence.
+5. Leave a checkpoint in the [handoff](docs/handoff.md) with IDs, files, results, remaining work and the next action.
+
+Reconcile stale checkpoints with the working tree. A new session should be able to resume without prior chats.
+
+## Session handoff
+
+Update `docs/handoff.md` when pausing, switching models or finishing meaningful work. Distinguish pre-existing changes from your own.
+
+## Conventions and safety
+
+- Use ESM in scripts and explicit error handling.
+- Keep static hosting and host-managed MicroRX hosting distinct.
+- Do not commit secrets or modify .env files.
+- Preserve other plugins and user data during deployment.
+- Explain material architectural changes and obtain approval before changing an agreed direction.
