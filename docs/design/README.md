@@ -1,6 +1,6 @@
 # Design notes
 
-These notes describe Ubangi contracts and proposals. Consult the [feature register](../feature-register.md) for status and the [roadmap](../roadmap.md) for sequencing.
+These notes describe Ubangi contracts and proposals. Consult the [feature register](../feature-register.md) for status, linked specs for criteria and the [roadmap](../roadmap.md) for sequencing. See [ADRs](../decisions/README.md) for durable decisions.
 
 | Topic | Design |
 |---|---|

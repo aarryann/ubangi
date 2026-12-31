@@ -10,7 +10,7 @@ Ubangi owns the cockpit UI and build/deployment scripts. MicroRX compiles the ap
 
 ## Runtime lifecycle
 
-The manifest has no runtime declaration. Congo opens the HTML entry directly in a WebView. A future host-managed target would need a separate build config and explicit runtime declaration.
+[ADR 0001](decisions/0001-static-plugin.md) records the static target. The manifest has no runtime declaration. Congo opens the HTML entry directly in a WebView. A future host-managed target would need a separate build config and explicit runtime declaration.
 
 ## Data ownership
 
@@ -18,7 +18,7 @@ Current values are illustrative. The deploy script preserves the installed plugi
 
 ## Security boundaries
 
-`scripts/deploy.mjs` validates manifest identity and entry paths, stages a copy, backs up the existing plugin and restores it if activation fails. The host owns native permissions. Local validation does not establish a complete sandbox.
+`scripts/deploy.mjs` validates manifest identity and entry paths, stages a copy, backs up the existing plugin and restores it if activation fails. [ADR 0002](decisions/0002-staged-deployment.md) records the deployment direction and staged-validation gap. The host owns native permissions. Local validation does not establish a complete sandbox.
 
 ## Future decisions
 

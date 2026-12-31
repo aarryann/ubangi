@@ -1,6 +1,6 @@
 # Ubangi delivery roadmap
 
-The [feature register](feature-register.md) owns acceptance criteria and feature status. [Design notes](design/README.md) describe contracts. Milestone status is independent of feature status.
+The [feature register](feature-register.md) owns feature status. Linked specs own acceptance criteria. [Design notes](design/README.md) describe contracts. Milestone status is independent of feature status.
 
 ## Status and horizons
 

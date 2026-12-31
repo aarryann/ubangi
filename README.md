@@ -83,5 +83,6 @@ The page displays illustrative values and is not connected to live market data. 
 - [Architecture](docs/architecture.md) records system boundaries.
 - [Design notes](docs/design/README.md) describe contracts and proposals.
 - [Roadmap](docs/roadmap.md) sequences milestones.
-- [Feature register](docs/feature-register.md) tracks acceptance criteria and evidence.
+- [Documentation map](docs/README.md) links the workflow records.
+- [Feature register](docs/feature-register.md) indexes specs and status.
 - [Session handoff](docs/handoff.md) records the latest checkpoint.

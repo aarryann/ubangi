@@ -1,5 +1,22 @@
 # Session handoff
 
+## Workflow migration checkpoint
+
+Migrated five feature records to [specs](features/README.md), retaining IDs
+and criteria. The [register](feature-register.md) owns status. Added two
+[ADRs](decisions/README.md), a glossary, seam guidance, two proposed tickets
+and two planned TDD or browser verification records. AGENTS.md now invokes
+Global Workflow for every change.
+
+[Verification](verification/workflow-migration.md) records lint and all eight
+tests passing on Darwin arm64. The build test regenerated ignored dist output.
+UBG-PLG-002 is Partial because staged-copy validation is missing. Browser
+behavior remains unverified. No application code was changed.
+
+Next, implement [PLG-01](tickets/plg-01-staged-validation.md) using its
+[TDD plan](testing/plans/staged-validation.md). Then agree browser expectations
+for [APP-01](tickets/app-01-browser-behavior.md).
+
 Resume using [AGENTS.md](../AGENTS.md), the [roadmap](roadmap.md) and [feature register](feature-register.md). Inspect the working tree before editing.
 
 ## Active work
